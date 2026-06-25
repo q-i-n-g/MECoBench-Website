@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MECoBench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #111827;
+      background: #fff;
+      line-height: 1.65;
+    }
+
+    /* ─── LAYOUT ──────────────────────────────────── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section { padding: 64px 0; }
+
+    .section-title {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+    .section-title.centered { text-align: center; }
+
+    .section-body {
+      font-size: 1.05rem;
+      color: #374151;
+      line-height: 1.85;
+    }
+
+    /* ─── HERO ────────────────────────────────────── */
+    .hero {
+      padding: 72px 28px 56px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      font-weight: 700;
+      max-width: 1100px;
+      margin: 0 auto 10px;
+      line-height: 1.22;
+      color: #111827;
+      letter-spacing: -.02em;
+    }
+    .hero h1 .accent { color: #2563eb; }
+
+    .authors {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 20px;
+      margin: 26px 0 8px;
+    }
+    .author { font-size: .92rem; font-weight: 500; color: #111827; }
+    .author sup { font-size: .62rem; color: #2563eb; }
+    .mark-eq { color: #d97706; }
+    .mark-cor { color: #dc2626; }
+
+    .affiliations {
+      font-size: .82rem;
+      color: #6b7280;
+      margin-bottom: 6px;
+      line-height: 2;
+    }
+    .aff-note { font-size: .78rem; color: #6b7280; margin-bottom: 30px; }
+
+    /* buttons */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 20px; border-radius: 8px; font-size: .84rem; font-weight: 600;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,.13); }
+    .btn svg, .btn img { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-dark { background: #111827; color: #fff; }
+    .btn-dark:hover { background: #1f2937; }
+    .btn-outline { background: #fff; color: #111827; border: 1.5px solid #d1d5db; }
+    .btn-outline:hover { border-color: #2563eb; color: #2563eb; }
+
+    /* ─── TEASER ──────────────────────────────────── */
+    .teaser {
+      max-width: 1100px;
+      margin: 44px auto 0;
+    }
+    .teaser video {
+      width: 70%;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+    .teaser-gif { width: 100%; border-radius: 10px; display: block; }
+    .teaser-placeholder {
+      width: 100%; aspect-ratio: 16/6;
+      border: 1.5px dashed #c7d2fe; border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; color: #818cf8; font-size: .88rem; font-weight: 500; background: #f8faff;
+    }
+    .teaser-placeholder svg { width: 36px; height: 36px; opacity: .5; }
+    .teaser-placeholder em { font-size: .76rem; font-style: normal; color: #9ca3af; }
+
+    /* ─── ABSTRACT + INTRO FIGURE ─────────────────── */
+    .abs-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+    @media (max-width: 680px) { .abs-layout { grid-template-columns: 1fr; } }
+    .abs-text p { font-size: 1.05rem; color: #374151; line-height: 1.85; }
+    .abs-text p + p { margin-top: 14px; }
+    .abs-figure img { width: 80%; border-radius: 8px; display: block; margin: 0 auto; }
+    .fig-caption {
+      font-size: .77rem; color: #6b7280; margin-top: 8px;
+      line-height: 1.55; text-align: center;
+    }
+    .fig-caption strong { color: #374151; }
+
+    /* ─── STATS ROW ───────────────────────────────── */
+    .stats-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; justify-content: center; }
+    .stat-pill {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+      padding: 10px 20px; text-align: center; min-width: 120px;
+    }
+    .stat-num { font-size: 1.65rem; font-weight: 800; color: #2563eb; line-height: 1; }
+    .stat-lbl { font-size: .72rem; color: #6b7280; font-weight: 500; margin-top: 4px; }
+
+    /* ─── FIGURE CARD ─────────────────────────────── */
+    .fig-card { border-radius: 10px; overflow: hidden; margin-top: 16px; }
+    .fig-card img { width: 100%; display: block; }
+    .fig-card.sm img { max-width: 72%; margin: 0 auto; display: block; }
+    .fig-card.w80 img { width: 80%; margin: 0 auto; display: block; }
+    .fig-card.w90 img { width: 90%; margin: 0 auto; display: block; }
+    .fig-card .cap {
+      padding: 8px 0; font-size: .75rem; color: #6b7280; line-height: 1.55;
+      text-align: center;
+    }
+    .fig-card .cap strong { color: #374151; }
+
+    .fig-half {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px;
+    }
+    @media (max-width: 640px) { .fig-half { grid-template-columns: 1fr; } }
+
+    /* ─── RQ / SUB-QUESTION BLOCKS ───────────────── */
+    .rq-q {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 8px;
+    }
+    @media (max-width: 680px) { .sub-grid { grid-template-columns: 1fr; } }
+
+    .sub-block { margin-top: 32px; }
+    .sub-q {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+    .sub-body {
+      font-size: .93rem;
+      color: #4b5563;
+      line-height: 1.75;
+      border-left: 2px solid #e5e7eb;
+      padding-left: 12px;
+    }
+    .sub-body strong { color: #111827; }
+
+    .rq-block + .rq-block {
+      margin-top: 72px;
+      padding-top: 60px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    /* ─── RESULT TABLE ────────────────────────────── */
+    .result-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .82rem;
+      margin-top: 16px;
+    }
+    .result-table th {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: #6b7280;
+      padding: 8px 10px;
+      border-bottom: 1.5px solid #e5e7eb;
+      text-align: center;
+    }
+    .result-table th:first-child { text-align: left; }
+    .result-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #f3f4f6;
+      text-align: center;
+      color: #374151;
+      vertical-align: middle;
+    }
+    .result-table td:first-child { text-align: left; font-weight: 600; color: #111827; }
+    .result-table th:nth-child(2),
+    .result-table td:nth-child(2) { background: #fefce8; }
+    .result-table .gain { font-weight: 700; color: #2563eb; display: block; }
+    .result-table .raw { font-size: .72rem; color: #9ca3af; display: block; margin-top: 1px; }
+    .result-table tr:last-child td { border-bottom: none; }
+    .table-cap {
+      font-size: .75rem; color: #6b7280; margin-top: 8px; line-height: 1.55;
+      text-align: center;
+    }
+    .table-cap strong { color: #374151; }
+
+    /* ─── BREAKDOWN NOTE ──────────────────────────── */
+    .breakdown-note {
+      margin-top: 36px;
+      padding: 16px 20px;
+      background: #fafafa;
+      border-radius: 8px;
+      border-left: 3px solid #e5e7eb;
+    }
+    .breakdown-note .note-title {
+      font-size: .82rem;
+      font-weight: 700;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 8px;
+    }
+    .breakdown-note p {
+      font-size: .91rem;
+      color: #4b5563;
+      line-height: 1.75;
+    }
+    .breakdown-note p + p { margin-top: 8px; }
+    .breakdown-note strong { color: #111827; }
+
+/* ─── FOOTER ──────────────────────────────────── */
+    footer { padding: 28px 24px; text-align: center; font-size: .8rem; color: #9ca3af; }
+    footer a { color: #2563eb; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═════════════════════════════════════════════ -->
+<header class="hero">
+  <h1>
+    <span class="accent">MECoBench</span>: A Systematic Study of Multimodal<br/>
+    Agent Collaboration in Embodied Environments
+  </h1>
+
+  <div class="authors">
+    <span class="author">Qingyun Liu<sup>1<span class="mark-eq">*</span></sup></span>
+    <span class="author">Jiwen Zhang<sup>1<span class="mark-eq">*</span></sup></span>
+    <span class="author">Jingyi Hu<sup>1</sup></span>
+    <span class="author">Siyuan Wang<sup>3<span class="mark-cor">†</span></sup></span>
+    <span class="author">Zhongyu Wei<sup>1,2<span class="mark-cor">†</span></sup></span>
+  </div>
+  <div class="affiliations">
+    <sup>1</sup>&thinsp;Fudan University &nbsp;&middot;&nbsp;
+    <sup>2</sup>&thinsp;Shanghai Innovation Institute &nbsp;&middot;&nbsp;
+    <sup>3</sup>&thinsp;The Chinese University of Hong Kong
+  </div>
+  <p class="aff-note">
+    <span class="mark-eq">*</span> Equal contribution &nbsp;&nbsp;
+    <span class="mark-cor">†</span> Corresponding authors
+  </p>
+
+  <div class="btn-row">
+    <a href="#" class="btn btn-primary" id="paper-btn">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+      </svg>
+      Paper
+    </a>
+    <a href="https://github.com/q-i-n-g/MECoBench" class="btn btn-dark" target="_blank" rel="noopener">
+      <svg fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836a9.59 9.59 0 012.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+      </svg>
+      Code
+    </a>
+    <a href="https://huggingface.co/datasets/q-i-n-g/MECoBench" class="btn btn-outline" target="_blank" rel="noopener">
+      <img src="static/img/hf-logo.svg" alt="HuggingFace" />
+      Dataset
+    </a>
+  </div>
+
+  <div class="teaser">
+    <video
+      src="static/demo/demo_web.mp4"
+      autoplay loop muted playsinline
+    ></video>
+  </div>
+</header>
+
+<!-- ═══════════ ABSTRACT ══════════════════════════════════════════ -->
+<section id="abstract">
+  <div class="container">
+    <div class="abs-layout">
+      <div class="abs-text">
+        <p>
+          Recent multimodal large language models (MLLMs) have strong potential as embodied agents, but their ability to collaborate in visually grounded environments remains underexplored. To address this gap, we introduce <strong>MECoBench</strong>, a multimodal embodied cooperation benchmark with an evaluation platform spanning diverse real-world tasks, two cooperation structures, and three collaboration modes. Through extensive experiments across various MLLMs, we summarize three key findings: <em>(i) Collaboration generally improves embodied task completion, but its benefits depend on balancing collaborative gains against coordination complexity.</em> <em>(ii) Communication is essential to collaboration gains, while the best collaboration mode depends on team size and model capability.</em> <em>(iii) Collaboration improves robustness under noisy priors and exploration conditions.</em> Overall, MECoBench provides a systematic testbed for understanding the mechanisms and limits of multimodal embodied collaboration.
+        </p>
+      </div>
+      <div class="abs-figure">
+        <img src="static/img/intro-1.png" alt="Multi-agent collaboration vs single-agent in embodied environment" />
+        <p class="fig-caption">Multi-agent collaboration significantly improves efficiency compared to single-agent execution in household tasks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ MECOBENCH ═════════════════════════════════════════ -->
+<section id="benchmark">
+  <div class="container">
+    <div class="section-title centered">MECoBench</div>
+    <p class="section-body">
+      MECoBench is built on VirtualHome, a realistic household simulator. It covers 8 everyday task types, two cooperation structures—<strong>parallel</strong> (agents freely access all rooms) and <strong>sequential</strong> (agents operate in disjoint zones and must transfer objects across boundaries)—and three collaboration modes: <strong>isolated</strong>, <strong>decentralized</strong>, and <strong>centralized</strong>.
+    </p>
+
+    <div class="stats-row">
+      <div class="stat-pill"><div class="stat-num">192</div><div class="stat-lbl">Test Cases</div></div>
+      <div class="stat-pill"><div class="stat-num">96</div><div class="stat-lbl">Unique Tasks</div></div>
+      <div class="stat-pill"><div class="stat-num">8</div><div class="stat-lbl">Task Types</div></div>
+      <div class="stat-pill"><div class="stat-num">2</div><div class="stat-lbl">Cooperation Structures</div></div>
+      <div class="stat-pill"><div class="stat-num">3</div><div class="stat-lbl">Collaboration Modes</div></div>
+      <div class="stat-pill"><div class="stat-num">14+</div><div class="stat-lbl">Models Evaluated</div></div>
+    </div>
+
+    <div style="margin-top:48px;">
+      <p class="section-body">
+        Each task is grounded through a two-stage pipeline: scene instantiation randomly places objects at legal locations, then the collaboration structure is assigned. In the sequential setting, rooms are partitioned into disjoint zones, requiring inter-agent handovers.
+      </p>
+    </div>
+    <div class="fig-card w80">
+      <img src="static/img/data-pp-1.png" alt="Data construction pipeline" />
+      <div class="cap"><strong>Data construction pipeline.</strong> Tasks are grounded from high-level templates into concrete scenes, then configured for parallel or sequential collaboration.</div>
+    </div>
+
+    <div style="margin-top:48px;">
+      <p class="section-body">
+        Agents follow an iterative <em>observe–communicate–act</em> loop. Each agent receives a panoramic visual observation, generates a communication message based on its history and memory, then selects an action conditioned on the communication context.
+      </p>
+    </div>
+    <div class="fig-card w80">
+      <img src="static/img/eval-pp-1.png" alt="Evaluation workflow" />
+      <div class="cap"><strong>Evaluation workflow.</strong> Agents perceive, communicate, reason over history and memory, and execute actions with feedback.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ EXPERIMENTS ════════════════════════════════════════ -->
+<section id="experiments">
+  <div class="container">
+    <div class="section-title centered">Experiments</div>
+
+    <!-- ── RQ 1 ─────────────────────────────────────────────────── -->
+    <div class="rq-block" style="margin-top:40px;">
+      <div class="rq-q">Will multi-agent collaboration benefit embodied task completion?</div>
+
+      <div class="sub-grid">
+        <!-- Q 1.1 -->
+        <div>
+          <div class="sub-q">Do models know how to collaborate?</div>
+          <div class="sub-body">
+            <strong>Most models demonstrate basic collaborative capability</strong>: stronger individual performance generally translates into better collaboration, and adding a second agent improves performance for most models. 
+          </div>
+          <div class="fig-card">
+            <img
+              src="static/img/scatter_quartile-1.png"
+              alt="Single vs two-agent performance"
+              style="width: 70%; display: block; margin: 0 auto;"
+            />
+            <div class="cap">
+              Parallel single-agent vs. sequential two-agent SR.
+            </div>
+          </div>
+          <div class="fig-card">
+            <img src="static/img/2agent_gain_sr_cr-1.png" alt="1-to-2 agent gain in parallel tasks" />
+            <div class="cap">SR and CR change from 1→2 agents in parallel tasks.</div>
+          </div>
+        </div>
+
+        <!-- Q 1.2 -->
+        <div>
+          <div class="sub-q">Do more agents always help?</div>
+          <div class="sub-body">
+            Performance follows an <strong>inverted-U curve</strong>: adding agents helps up to a point, then coordination overhead degrades results. Moderate team sizes strike the best balance. Larger teams remain more robust on high-complexity tasks even as absolute success rates decline.
+          </div>
+          <div class="fig-card">
+            <img src="static/img/num-agent-1.png" alt="Team size scaling effect" />
+            <div class="cap">Team size scaling. (a) Inverted-U performance curve across 1–5 agents. (b) Larger teams hold up better as task complexity grows.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RQ 2 ─────────────────────────────────────────────────── -->
+    <div class="rq-block">
+      <div class="rq-q">What makes multi-agent collaboration effective?</div>
+
+      <!-- Q 2.1 full width -->
+      <div class="sub-block" style="margin-top:8px;">
+        <div class="sub-q">Which collaboration mode works best?</div>
+        <div class="sub-body">
+          <strong>Leader-based (centralized) coordination achieves the best performance</strong> in two-agent settings, helping teams allocate tasks and avoid spatial conflicts. As team size grows, decentralized coordination becomes more competitive by avoiding the leader bottleneck. The best mode depends on both team size and model capability.
+        </div>
+        <div class="fig-card">
+          <img src="static/img/render-1.png" alt="Collaboration modes comparison" />
+          <div class="cap">Collaboration modes in 2-agent setup (a) and scaling to larger teams (b).</div>
+        </div>
+      </div>
+
+      <!-- Q 2.2 + Q 2.3 side by side -->
+      <div class="sub-grid">
+        <!-- Q 2.2 -->
+        <div class="sub-block">
+          <div class="sub-q">Is communication necessary?</div>
+          <div class="sub-body">
+            Removing communication consistently degrades performance, with much larger drops on sequential tasks. The gap widens with more agents. <strong>Communication is essential</strong>, especially under tight coordination requirements or larger teams.
+          </div>
+          <div class="fig-card">
+            <img src="static/img/no-comm-1.png" alt="Communication ablation" />
+            <div class="cap">Ablation on communication. Removing it hurts more on sequential tasks and larger teams.</div>
+          </div>
+        </div>
+
+        <!-- Q 2.3 -->
+        <div class="sub-block">
+          <div class="sub-q">Is textual communication enough?</div>
+          <div class="sub-body">
+            <strong>Shared memory</strong> improves AUC and reduces token cost vs. broadcast, with faster early-stage progress—effective for loosely coupled parallel tasks. <strong>Vision-augmented leadership</strong> improves efficiency for capable leaders, but weaker models may drop on final SR.
+          </div>
+          <div class="fig-card w90">
+            <img src="static/img/shared-memory-1.png" alt="Shared memory comparison" />
+            <div class="cap">Shared memory vs. broadcast: relative gains in effectiveness and efficiency (a), AUC progress over steps (b).</div>
+          </div>
+          <div class="fig-card w90">
+            <img src="static/img/mm_absolute-1.png" alt="Vision-augmented leadership" />
+            <div class="cap">Leader-based collaboration with vs. without visual augmentation.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RQ 3 ─────────────────────────────────────────────────── -->
+    <div class="rq-block">
+      <div class="rq-q">Is multi-agent collaboration robust?</div>
+
+      <!-- Q 3.1 -->
+      <div class="sub-block" style="margin-top:8px;">
+        <div class="sub-q">Does collaboration remain effective under imperfect information?</div>
+        <div class="sub-body">
+          When object locations are missing or corrupted by noise, agents must rely more heavily on visual search, communication, and distributed exploration. <strong>Multi-agent collaboration remains effective under imperfect information</strong>: adding a second agent generally improves success rates, while larger teams exhibit a similar inverted-U scaling trend. Notably, collaboration yields the largest relative gains under noisy priors, suggesting that agents can compensate for misleading information through communication and complementary exploration. Overall, <strong>multi-agent collaboration is robust to both insufficient and noisy task information</strong>.
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px;" class="rq3-grid">
+          <div class="fig-card" style="margin-top:0;">
+            <img src="static/img/2agent_dumbbell-1.png" alt="Collaboration without location priors" />
+            <div class="cap">SR change from 1→2 agents without location priors. Collaboration still helps across models.</div>
+          </div>
+          <div>
+            <table class="result-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>W/ Noise</th>
+                  <th>W/o Noise</th>
+                  <th>W/o Loc.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>GPT-5-mini</td>
+                  <td><span class="gain">+8.22%</span><span class="raw">76.04→82.29</span></td>
+                  <td><span class="gain">+1.16%</span><span class="raw">90.62→91.67</span></td>
+                  <td><span class="gain">+6.47%</span><span class="raw">32.29→34.38</span></td>
+                </tr>
+                <tr>
+                  <td>Qwen3-32B</td>
+                  <td><span class="gain">+28.83%</span><span class="raw">54.17→69.79</span></td>
+                  <td><span class="gain">+28.57%</span><span class="raw">58.33→75.00</span></td>
+                  <td><span class="gain">+18.88%</span><span class="raw">21.88→26.04</span></td>
+                </tr>
+                <tr>
+                  <td>Qwen3.5-9B</td>
+                  <td><span class="gain">+4.01%</span><span class="raw">78.12→81.25</span></td>
+                  <td><span class="gain">+3.52%</span><span class="raw">85.42→88.54</span></td>
+                  <td><span class="gain">+0.00%</span><span class="raw">29.17→29.17</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="table-cap">Relative SR gain (1→2 agents) under noisy priors, clean priors, and no location priors. Gains are highest under noisy conditions.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breakdown note -->
+      <div class="breakdown-note">
+        <div class="note-title">When does collaboration break down?</div>
+        <p><strong>Multi-agent conflicts</strong> — duplicate grabs, redundant exploration — worsen with larger teams. For Qwen3-32B-VL, scaling to five agents drives duplicate-grab rate to 57.4%, partly explaining the inverted-U performance drop.</p>
+        <p><strong>Hallucinated beliefs propagate across agents.</strong> When one agent falsely concludes the task is complete and broadcasts it, the team stops prematurely. Though rare (1–1.5% of cases), such events cause SR drops of up to 73.7%, making them disproportionately destructive.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<script>
+
+  function comingSoon(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const orig = el.innerHTML;
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      el.textContent = 'Coming soon…';
+      setTimeout(() => { el.innerHTML = orig; }, 1800);
+    });
+  }
+  comingSoon('paper-btn');
+</script>
+</body>
+</html>
