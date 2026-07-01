@@ -294,7 +294,7 @@
   </p>
 
   <div class="btn-row">
-    <a href="#" class="btn btn-primary" id="paper-btn">
+    <a href="https://arxiv.org/abs/2606.31966" class="btn btn-primary" target="_blank" rel="noopener">
       <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round"
           d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
@@ -534,21 +534,20 @@
   </div>
 </section>
 
+<section id="citation">
+  <div class="container">
+    <div class="section-title centered">Citation</div>
+    <pre style="background:#f6f8fa; border:1px solid #e5e7eb; border-radius:8px; padding:20px 24px; overflow-x:auto; font-size:0.9rem; line-height:1.6; color:#111827;"><code>@misc{liu2026mecobenchsystematicstudymultimodal,
+      title={MECoBench: A Systematic Study of Multimodal Agent Collaboration in Embodied Environments},
+      author={Qingyun Liu and Jiwen Zhang and Jingyi Hu and Siyuan Wang and Zhongyu Wei},
+      year={2026},
+      eprint={2606.31966},
+      archivePrefix={arXiv},
+      primaryClass={cs.MA},
+      url={https://arxiv.org/abs/2606.31966},
+}</code></pre>
+  </div>
+</section>
 
-
-<script>
-
-  function comingSoon(id) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const orig = el.innerHTML;
-    el.addEventListener('click', e => {
-      e.preventDefault();
-      el.textContent = 'Coming soon…';
-      setTimeout(() => { el.innerHTML = orig; }, 1800);
-    });
-  }
-  comingSoon('paper-btn');
-</script>
 </body>
 </html>
